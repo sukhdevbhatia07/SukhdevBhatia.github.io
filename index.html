@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sukhdev Bhatia | Chartered Accountant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+            color: #1a202c;
+            background: #0f172a;
+            overflow-x: hidden;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 80px 20px 40px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 50px;
+            color: #60a5fa;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: fadeIn 1s 0.2s backwards;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5em;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+            animation: fadeIn 1s 0.4s backwards;
+        }
+
+        .hero .description {
+            font-size: 1.1em;
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            animation: fadeIn 1s 0.6s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeIn 1s 0.8s backwards;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: #3b82f6;
+            display: block;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95em;
+            margin-top: 5px;
+        }
+
+        .section {
+            padding: 100px 20px;
+            background: #fff;
+        }
+
+        .section-dark {
+            background: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            background: #dbeafe;
+            color: #1e40af;
+            border-radius: 50px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 2.8em;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2em;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .experience-timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 50px rgba(59, 130, 246, 0.15);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -44px;
+            top: 40px;
+            width: 15px;
+            height: 15px;
+            background: #3b82f6;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            box-shadow: 0 0 0 4px #dbeafe;
+        }
+
+        .timeline-header {
+            margin-bottom: 20px;
+        }
+
+        .timeline-header h3 {
+            font-size: 1.6em;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .timeline-company {
+            color: #3b82f6;
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .timeline-meta {
+            color: #64748b;
+            font-size: 0.95em;
+            font-style: italic;
+        }
+
+        .timeline-category {
+            margin-top: 25px;
+        }
+
+        .timeline-category h4 {
+            color: #1e40af;
+            font-size: 1.15em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timeline-category h4::before {
+            content: '▸';
+            color: #3b82f6;
+            font-size: 1.3em;
+        }
+
+        .timeline-category ul {
+            margin-left: 20px;
+        }
+
+        .timeline-category li {
+            color: #475569;
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 10px;
+        }
+
+        .highlight-number {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .education-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border-top: 4px solid #3b82f6;
+        }
+
+        .education-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(59, 130, 246, 0.2);
+        }
+
+        .education-card h3 {
+            color: #0f172a;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .education-card .institution {
+            color: #3b82f6;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .education-card .result {
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .education-card .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 50px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(59, 130, 246, 0.15);
+        }
+
+        .skill-card h3 {
+            color: #0f172a;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-card h3::before {
+            content: '●';
+            color: #3b82f6;
+            font-size: 1.5em;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #f1f5f9;
+            color: #475569;
+            border-radius: 8px;
+            margin: 5px;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: #dbeafe;
+            color: #1e40af;
+            transform: scale(1.05);
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .contact-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .contact-section p {
+            font-size: 1.2em;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 40px;
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 25px 35px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .contact-card .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .contact-card .label {
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 5px;
+        }
+
+        .contact-card .value {
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        footer {
+            background: #020617;
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2em;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .experience-timeline {
+                padding-left: 30px;
+            }
+
+            .timeline-item::before {
+                left: -24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-content">
+            <div class="nav-logo">Sukhdev Bhatia</div>
+            <div class="nav-links">
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">✦ Available for Industrial Training</div>
+            <h1>Sukhdev Bhatia</h1>
+            <p class="subtitle">Aspiring Chartered Accountant | CA Finalist</p>
+            <p class="description">
+                Results-driven professional with hands-on experience in statutory audits, taxation, GST compliance, SAP implementation, and financial reporting. Seeking to leverage analytical expertise and technical skills in a dynamic corporate environment.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'}); return false;">Get In Touch</a>
+                <a href="https://www.linkedin.com/in/sukhdev-bhatia" target="_blank" class="btn btn-secondary">View LinkedIn</a>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">1100Cr+</span>
+                    <span class="stat-label">Audit Portfolio</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Clients Served</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">600+</span>
+                    <span class="stat-label">Firm Clientele</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="experience">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Professional Journey</span>
+                <h2 class="section-title">Work Experience</h2>
+                <p class="section-subtitle">Building expertise through diverse audit and compliance engagements</p>
+            </div>
+            
+            <div class="experience-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <h3>Article Assistant</h3>
+                        <div class="timeline-company">Piyush J Shah & Co.</div>
+                        <div class="timeline-meta">Ahmedabad | Present | Leading CA Firm with 9 Partners, 600+ clients, 25+ years of excellence</div>
+                    </div>
+
+                    <div class="timeline-category">
+                        <h4>Statutory Audit & Tax Audit</h4>
+                        <ul>
+                            <li>Led statutory audits for Government and private companies with revenues exceeding <span class="highlight-number">INR 1100 Cr</span></li>
+                            <li>Built cross-sector expertise across Agriculture, Orthopedic Healthcare, ISPs, Consumer Goods, Manufacturing, and Personal Care industries</li>
+                            <li>Executed stock audit of inventory exceeding <span class="highlight-number">INR 10 Cr</span>, identifying 10% variances through physical verification and reconciliation</li>
+                            <li>Identified critical accounting discrepancy impacting gross profit by ~5% during statutory audit</li>
+                            <li>Developed strong command of financial reporting frameworks and industry-specific accounting treatments</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-category">
+                        <h4>Internal Audit</h4>
+                        <ul>
+                            <li>Performed internal audits for manufacturing entities with turnovers from <span class="highlight-number">INR 50 Cr to INR 1,200 Cr</span></li>
+                            <li>Reviewed foreign exchange transactions, identified discrepancies exceeding <span class="highlight-number">INR 1 Cr</span>, and drove corrective measures</li>
+                            <li>Key contributor to SAP implementation: enhanced audit trails, improved reporting accuracy, and strengthened internal controls</li>
+                            <li>Supported timely monthly statutory compliances through systematic process reviews</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-category">
+                        <h4>Statutory Compliance & Tax Filings</h4>
+                        <ul>
+                            <li>Conducted comprehensive tax audits with proficiency in Tax Audit Reports (Forms 3CA, 3CB, 3CD)</li>
+                            <li>Prepared and filed Income-tax returns, GST returns (GSTR-1, 3B, ITC-04, GSTR-9), and TDS returns (Forms 24Q, 26Q)</li>
+                            <li>Executed regular ITC reconciliations across purchase registers, GSTR-2A/2B, ensuring optimal credit utilization</li>
+                            <li>Maintained 100% compliance with applicable tax laws and organizational policies</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-category">
+                        <h4>Financial Reporting & Operations</h4>
+                        <ul>
+                            <li>Prepared and finalized financial statements for <span class="highlight-number">15+ clients</span> across diverse sectors</li>
+                            <li>Independently prepared 15 CA/CB and Financial Capability Certificates after rigorous data analysis</li>
+                            <li>Managed end-to-end accounting operations using SAP and Tally Prime: journal entries, ledger maintenance, bank reconciliations</li>
+                            <li>Assisted in asset valuation for <span class="highlight-number">INR 100 Cr</span> bank financing transaction</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-dark" id="education">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Academic Excellence</span>
+                <h2 class="section-title">Education & Qualifications</h2>
+                <p class="section-subtitle">Strong academic foundation in finance and accounting</p>
+            </div>
+            
+            <div class="education-grid">
+                <div class="education-card">
+                    <h3>CA Intermediate (G2)</h3>
+                    <p class="institution">ICAI</p>
+                    <p class="result">January 2025 | 51.5%</p>
+                    <span class="badge">✓ Exemption in FM & SM</span>
+                </div>
+                
+                <div class="education-card">
+                    <h3>CA Intermediate (G1)</h3>
+                    <p class="institution">ICAI</p>
+                    <p class="result">May 2023 | 52.5%</p>
+                    <span class="badge">✓ First Attempt</span>
+                </div>
+                
+                <div class="education-card">
+                    <h3>CA Foundation</h3>
+                    <p class="institution">ICAI</p>
+                    <p class="result">December 2020 | 50%</p>
+                    <span class="badge">✓ First Attempt</span>
+                </div>
+                
+                <div class="education-card">
+                    <h3>Bachelor of Commerce</h3>
+                    <p class="institution">Gujarat University</p>
+                    <p class="result">October 2023 | 6.46 CGPA</p>
+                    <span class="badge">✓ Completed</span>
+                </div>
+                
+                <div class="education-card">
+                    <h3>Class XII (Commerce)</h3>
+                    <p class="institution">Swastik Academy</p>
+                    <p class="result">March 2020 | 70.15%</p>
+                    <span class="badge">🏆 Top 5 Rank</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Expertise</span>
+                <h2 class="section-title">Skills & Certifications</h2>
+                <p class="section-subtitle">Comprehensive technical and professional capabilities</p>
+            </div>
+            
+            <div class="skills-container">
+                <div class="skill-card">
+                    <h3>Technical Skills</h3>
+                    <div>
+                        <span class="skill-tag">SAP Business One</span>
+                        <span class="skill-tag">Tally Prime</span>
+                        <span class="skill-tag">Zoho Books</span>
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Advanced Excel</span>
+                        <span class="skill-tag">MS PowerPoint</span>
+                        <span class="skill-tag">MS Word</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <h3>Professional Expertise</h3>
+                    <div>
+                        <span class="skill-tag">Statutory Audit</span>
+                        <span class="skill-tag">Internal Audit</span>
+                        <span class="skill-tag">Tax Audit</span>
+                        <span class="skill-tag">GST Compliance</span>
+                        <span class="skill-tag">Income Tax</span>
+                        <span class="skill-tag">Financial Reporting</span>
+                        <span class="skill-tag">SAP Implementation</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <h3>Certifications</h3>
+                    <div>
+                        <span class="skill-tag">Power BI (Office Master)</span>
+                        <span class="skill-tag">Advanced Excel with AI</span>
+                        <span class="skill-tag">AI Tools Workshop (Be10X)</span>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <h3>Core Strengths</h3>
+                    <div>
+                        <span class="skill-tag">Leadership</span>
+                        <span class="skill-tag">Communication</span>
+                        <span class="skill-tag">Critical Thinking</span>
+                        <span class="skill-tag">Team Management</span>
+                        <span class="skill-tag">Adaptability</span>
+                        <span class="skill-tag">Problem Solving</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 60px; text-align: center; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);">
+                <h3 style="color: #0f172a; font-size: 1.5em; margin-bottom: 15px;">Beyond Work</h3>
+                <p style="color: #64748b; font-size: 1.1em; line-height: 1.8;">
+                    Actively developing financial acumen through personal equity investing and IPO analysis, staying connected with market trends and investment strategies.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2>Let's Connect</h2>
+            <p>Open to Industrial Training opportunities. Feel free to reach out!</p>
+            
+            <div class="contact-grid">
+                <a href="mailto:sukhdevbhatia07@gmail.com" class="contact-card">
+                    <div class="icon">📧</div>
+                    <div class="label">Email</div>
+                    <div class="value">sukhdevbhatia07@gmail.com</div>
+                </a>
+                
+                <a href="tel:+919054215898" class="contact-card">
+                    <div class="icon">📱</div>
+                    <div class="label">Phone</div>
+                    <div class="value">+91 9054215898</div>
+                </a>
+                
+                <a href="https://www.linkedin.com/in/sukhdev-bhatia" target="_blank" class="contact-card">
+                    <div class="icon">💼</div>
+                    <div class="label">LinkedIn</div>
+                    <div class="value">Connect with me</div>
+                </a>
+                
+                <div class="contact-card">
+                    <div class="icon">📍</div>
+                    <div class="label">Location</div>
+                    <div class="value">Ahmedabad (Ready to relocate)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Sukhdev Bhatia. Crafted with precision and passion.</p>
+    </footer>
+</body>
+</html>
